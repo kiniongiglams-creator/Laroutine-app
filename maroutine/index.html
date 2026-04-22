@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="/manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MaRoutine">
+<meta name="theme-color" content="#3B6D11">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<title>MaRoutine</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#3B6D11;--gl:#EAF3DE;--gm:#639922;--gp:#C0DD97;
+  --am:#FAEEDA;--amd:#633806;--amb:#BA7517;
+  --co:#FAECE7;--cod:#993C1D;--cob:#D85A30;
+  --tl:#E1F5EE;--tld:#085041;
+  --bl:#E6F1FB;--bld:#0C447C;
+  --rd:#FCEBEB;--rdd:#A32D2D;
+  --gr:#F1EFE8;--grd:#444441;
+  --pu:#EEEDFE;--pud:#3C3489;
+  --pk:#FBEAF0;--pkd:#993556;
+  --t1:#1a1a1a;--t2:#555;--t3:#999;--t4:#ccc;
+  --bg:#fff;--bg2:#f8f8f6;--bg3:#f2f2ee;
+  --bd:rgba(0,0,0,0.09);--bd2:rgba(0,0,0,0.16);
+  --r:14px;--rs:8px;--rf:999px;
+  --ff:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg2)}
+body{font-family:var(--ff);color:var(--t1);font-size:16px;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.topbar{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:0.5px solid var(--bd)}
+.logo{width:32px;height:32px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.appname{font-size:17px;font-weight:500;flex:1;color:var(--t1)}
+.chip{background:var(--gl);color:var(--g);font-size:11px;padding:3px 10px;border-radius:var(--rf);font-weight:500;cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paused-chip{background:var(--am);color:var(--amd);font-size:11px;padding:3px 9px;border-radius:var(--rf);font-weight:500;display:none;margin-left:4px}
+.nav{flex-shrink:0;display:flex;border-top:0.5px solid var(--bd);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nb{flex:1;background:none;border:none;padding:9px 2px 7px;font-size:10px;color:var(--t3);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--ff);line-height:1}
+.nb svg{width:20px;height:20px}
+.nb.on{color:var(--g)}
+.nb-pip{width:4px;height:4px;border-radius:50%;background:transparent}
+.nb.on .nb-pip{background:var(--g)}
+.pages{flex:1;overflow:hidden;position:relative}
+.pg{position:absolute;inset:0;overflow-y:auto;padding:16px;display:none;-webkit-overflow-scrolling:touch}
+.pg.on{display:block}
+.pg::-webkit-scrollbar{display:none}
+.sec{font-size:11px;font-weight:500;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.sep{height:0.5px;background:var(--bd);margin:16px 0}
+.card{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.info{background:var(--tl);border-radius:var(--rs);padding:10px 13px;font-size:13px;color:var(--tld);line-height:1.6;margin-bottom:10px}
+.warn{background:var(--am);border-radius:var(--rs);padding:10px 13px;font-size:13px;color:var(--amd);line-height:1.6;margin-bottom:10px}
+.danger{background:var(--co);border-radius:var(--rs);padding:10px 13px;font-size:13px;color:var(--cod);line-height:1.6;margin-bottom:10px}
+.tip{background:var(--pu);border-radius:var(--rs);padding:9px 12px;font-size:12px;color:var(--pud);line-height:1.6;margin-top:8px}
+.badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:var(--rf);margin:2px 3px 2px 0;font-weight:500}
+.bg{background:var(--gl);color:var(--g)}.ba{background:var(--am);color:var(--amd)}
+.bc{background:var(--co);color:var(--cod)}.bt{background:var(--tl);color:var(--tld)}
+.bb{background:var(--bl);color:var(--bld)}.br{background:var(--rd);color:var(--rdd)}
+.bgr{background:var(--gr);color:var(--grd)}.bpu{background:var(--pu);color:var(--pud)}
+.btn{background:var(--g);color:#fff;border:none;border-radius:var(--rs);padding:13px;font-size:14px;cursor:pointer;font-weight:500;font-family:var(--ff);width:100%;margin-top:8px;transition:opacity .15s}
+.btn:active{opacity:.82}
+.btn-ghost{background:none;border:0.5px solid var(--bd2);border-radius:var(--rs);padding:11px;font-size:13px;color:var(--t2);cursor:pointer;width:100%;margin-top:6px;font-family:var(--ff)}
+.btn-ghost:active{background:var(--bg2)}
+.btn-sm{background:var(--g);color:#fff;border:none;border-radius:var(--rs);padding:8px 14px;font-size:12px;cursor:pointer;font-weight:500;font-family:var(--ff)}
+.pb{height:24px}
+
+/* DIAGNOSTIC */
+.diag-step{display:none}.diag-step.on{display:block}
+.step-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.step-num{font-size:11px;color:var(--t3);font-weight:500}
+.step-prog{flex:1;height:3px;background:var(--bg3);border-radius:2px;margin:0 12px;overflow:hidden}
+.step-fill{height:100%;background:var(--g);border-radius:2px;transition:width .3s}
+.step-q{font-size:18px;font-weight:500;color:var(--t1);margin-bottom:5px;line-height:1.3}
+.step-hint{font-size:13px;color:var(--t3);margin-bottom:18px}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tybtn{background:var(--bg2);border:0.5px solid var(--bd);border-radius:var(--r);padding:10px 5px;cursor:pointer;text-align:center;transition:all .15s}
+.tybtn.on{background:var(--gl);border-color:var(--gm)}
+.tylbl{font-size:13px;color:var(--t2);font-weight:500;margin-top:4px}
+.tybtn.on .tylbl{color:var(--g)}
+.tysub{font-size:10px;color:var(--t3)}
+.choice-list{display:flex;flex-direction:column;gap:8px}
+.choice-item{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--bg2);border:0.5px solid var(--bd);border-radius:var(--r);cursor:pointer;transition:all .15s;-webkit-user-select:none}
+.choice-item.on{background:var(--gl);border-color:var(--gm)}
+.choice-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.choice-item.on .choice-check{background:var(--g);border-color:var(--g)}
+.choice-icon{font-size:18px;flex-shrink:0}
+.choice-lbl{font-size:14px;color:var(--t2);font-weight:500;flex:1}
+.choice-item.on .choice-lbl{color:var(--g)}
+.choice-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.radio-list{display:flex;flex-direction:column;gap:7px}
+.radio-item{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--bg2);border:0.5px solid var(--bd);border-radius:var(--r);cursor:pointer;transition:all .15s;-webkit-user-select:none}
+.radio-item.on{background:var(--gl);border-color:var(--gm)}
+.radio-dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;position:relative}
+.radio-item.on .radio-dot{border-color:var(--g);background:var(--g)}
+.radio-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:white;display:none;position:absolute}
+.radio-item.on .radio-dot::after{display:block}
+.radio-icon{font-size:18px;flex-shrink:0}
+.radio-lbl{font-size:14px;color:var(--t2);font-weight:500;flex:1}
+.radio-item.on .radio-lbl{color:var(--g)}
+.step-nav{display:flex;gap:9px;margin-top:20px}
+.btn-back{background:none;border:0.5px solid var(--bd2);border-radius:var(--rs);padding:12px;font-size:13px;color:var(--t2);cursor:pointer;font-family:var(--ff);width:80px;flex-shrink:0}
+.btn-next{background:var(--g);color:#fff;border:none;border-radius:var(--rs);padding:12px;font-size:14px;cursor:pointer;font-weight:500;font-family:var(--ff);flex:1;transition:opacity .15s}
+.btn-next:disabled{opacity:.4}
+.recap-card{background:var(--gl);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.recap-hdr{font-size:15px;font-weight:500;color:var(--g);margin-bottom:6px}
+.recap-body{font-size:13px;color:var(--g);line-height:1.6;margin-bottom:10px;opacity:.85}
+.recap-tags{display:flex;flex-wrap:wrap;gap:5px}
+.recap-tag{background:rgba(59,109,17,.15);color:var(--g);font-size:12px;padding:3px 10px;border-radius:var(--rf);font-weight:500}
+
+/* ROUTINE */
+.pause-bar{background:var(--am);border-radius:var(--rs);padding:10px 13px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:pointer}
+.pause-bar.active{background:var(--gl)}
+.pause-lbl{font-size:13px;font-weight:500;color:var(--amd)}
+.pause-bar.active .pause-lbl{color:var(--g)}
+.toggle-sw{width:38px;height:22px;border-radius:11px;background:var(--bd2);position:relative;transition:background .2s;flex-shrink:0}
+.toggle-sw.on{background:var(--g)}
+.toggle-sw::after{content:'';width:18px;height:18px;border-radius:50%;background:white;position:absolute;top:2px;left:2px;transition:left .2s}
+.toggle-sw.on::after{left:18px}
+
+.wd-type-card{border-radius:var(--r);border:0.5px solid var(--bd);padding:16px;margin-bottom:10px;cursor:pointer;background:var(--bg);transition:all .15s;-webkit-user-select:none}
+.wd-type-card.active{border-color:var(--gm);background:var(--gl)}
+.wd-type-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.wd-emoji{font-size:22px;flex-shrink:0}
+.wd-name{font-size:15px;font-weight:500;color:var(--t1)}
+.wd-type-card.active .wd-name{color:var(--g)}
+.wd-freq{font-size:11px;color:var(--t3);margin-top:1px}
+.wd-type-card.active .wd-freq{color:var(--gm)}
+.wd-body{display:none}
+.wd-type-card.active .wd-body{display:block}
+.wd-goal{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.wd-steps-list{display:flex;flex-direction:column;gap:6px}
+.wd-step{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;background:var(--bg2);border-radius:var(--rs)}
+.ws-num{width:20px;height:20px;border-radius:50%;background:var(--gl);color:var(--g);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ws-name{font-size:13px;font-weight:500;color:var(--t1)}
+.ws-desc{font-size:11px;color:var(--t2);margin-top:2px;line-height:1.5}
+.ws-time{font-size:10px;color:var(--gm);font-weight:500;margin-top:2px}
+.wd-warning{background:var(--am);border-radius:var(--rs);padding:8px 11px;font-size:12px;color:var(--amd);margin-top:8px;line-height:1.5}
+.daily-strip{border-radius:var(--r);border:0.5px solid var(--bd);padding:13px 14px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.ds-hd{display:flex;align-items:center;gap:9px}
+.ds-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ds-title{font-size:13px;font-weight:500;color:var(--t1);flex:1}
+.ds-time{font-size:11px;color:var(--t3)}
+.ds-arr{font-size:11px;color:var(--t3);transition:transform .2s;margin-left:4px}
+.ds-body{display:none;padding-top:10px;border-top:0.5px solid var(--bd);margin-top:10px}
+.ds-body.open{display:block}
+.ds-desc{font-size:13px;color:var(--t2);line-height:1.7}
+.rehydra-strip{border-radius:var(--r);border:1.5px dashed var(--bd2);background:var(--bg2);padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.rh-ic{width:28px;height:28px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rh-t{font-size:13px;font-weight:500;color:var(--t1)}
+.rh-s{font-size:11px;color:var(--t2);margin-top:2px}
+
+/* PRODUITS */
+.prod-read{background:var(--gl);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.pr-title{font-size:14px;font-weight:500;color:var(--g);margin-bottom:8px}
+.pr-rule{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:13px;color:var(--g);line-height:1.5}
+.pr-n{width:20px;height:20px;border-radius:50%;background:rgba(59,109,17,.2);color:var(--g);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pcat-row{border:0.5px solid var(--bd);border-radius:var(--r);margin-bottom:7px;overflow:hidden;background:var(--bg)}
+.pcat-hd{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;-webkit-user-select:none}
+.pcat-hd:active{background:var(--bg2)}
+.pcat-ic{font-size:18px;flex-shrink:0}
+.pcat-lbl{font-size:13px;font-weight:500;color:var(--t1);flex:1}
+.pcat-tag{font-size:11px;background:var(--gl);color:var(--g);padding:2px 8px;border-radius:var(--rf)}
+.parr{font-size:12px;color:var(--t3);transition:transform .2s;margin-left:4px}
+.pbody{display:none;padding:0 14px 13px;border-top:0.5px solid var(--bd)}
+.pbody.open{display:block}
+.ping-t{font-size:11px;font-weight:500;color:var(--t3);margin-bottom:6px;margin-top:11px;text-transform:uppercase;letter-spacing:.04em}
+.ping-t:first-child{margin-top:0}
+.pca{background:var(--bg2);border-radius:var(--r);border:0.5px solid var(--bd);padding:14px;margin-bottom:14px}
+.pca-t{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:10px}
+.pca-inp{width:100%;font-size:13px;padding:10px 12px;border-radius:var(--rs);border:0.5px solid var(--bd2);background:var(--bg);color:var(--t1);font-family:var(--ff);margin-bottom:8px;resize:vertical;min-height:70px}
+.pca-res{border-radius:var(--rs);padding:11px 13px;font-size:13px;line-height:1.6;margin-top:8px;display:none}
+.pca-res.show{display:block}
+
+/* CALENDRIER */
+.cal-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:14px}
+.cst{background:var(--bg2);border-radius:var(--rs);padding:10px 11px;text-align:center}
+.cst-v{font-size:20px;font-weight:500;color:var(--t1)}
+.cst-l{font-size:10px;color:var(--t3);margin-top:2px}
+.prog-wrap{margin-bottom:12px}
+.prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-bottom:5px}
+.prog-bar{height:7px;border-radius:4px;background:var(--bg3);overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;background:var(--g);transition:width .4s}
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav{background:none;border:0.5px solid var(--bd2);border-radius:var(--rs);padding:7px 14px;font-size:14px;color:var(--t2);cursor:pointer;font-family:var(--ff)}
+.cal-mlbl{font-size:15px;font-weight:500;color:var(--t1)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:10px}
+.ch{font-size:10px;color:var(--t3);text-align:center;padding:4px 0}
+.cd{min-height:44px;border-radius:var(--rs);background:var(--bg2);font-size:11px;color:var(--t2);display:flex;flex-direction:column;align-items:center;padding:5px 2px;gap:2px;cursor:pointer;border:0.5px solid transparent;transition:all .12s;-webkit-user-select:none}
+.cd:active{opacity:.7}
+.cd.today{border:2px solid var(--g);color:var(--g);font-weight:500;background:var(--bg)}
+.cd.hev{background:var(--gl)}
+.cd.done-day{background:var(--gp)}
+.cd.paused{opacity:.35;pointer-events:none}
+.cd.sel-d{border:2px solid var(--g)}
+.cdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.notif-b{background:var(--gl);border-radius:var(--rs);padding:10px 13px;display:none;align-items:center;gap:9px;margin-bottom:12px}
+.notif-b.show{display:flex}
+.notif-t{font-size:13px;color:var(--g);font-weight:500}
+.notif-s{font-size:11px;color:var(--g);opacity:.8}
+.dp{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px;display:none}
+.dp.open{display:block}
+.dp-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dp-date{font-size:15px;font-weight:500;color:var(--t1)}
+.dp-close{background:none;border:none;font-size:20px;color:var(--t3);cursor:pointer;padding:0 4px;line-height:1}
+.task-item{padding:10px 0;border-bottom:0.5px solid var(--bd)}
+.task-item:last-child{border-bottom:none;padding-bottom:0}
+.task-top{display:flex;align-items:center;gap:9px}
+.task-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.task-name{font-size:14px;font-weight:500;color:var(--t1);flex:1}
+.task-done-btn{background:var(--bg2);border:0.5px solid var(--bd2);border-radius:var(--rs);padding:6px 11px;font-size:12px;cursor:pointer;font-family:var(--ff);color:var(--t2);white-space:nowrap;flex-shrink:0}
+.task-done-btn.done{background:var(--gl);border-color:var(--gm);color:var(--g);font-weight:500}
+.task-del{background:none;border:none;font-size:16px;color:var(--t4);cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0}
+.task-steps{font-size:12px;color:var(--t2);line-height:1.7;margin-top:6px;margin-left:19px}
+.task-time{font-size:11px;color:var(--gm);font-weight:500;margin-top:3px;margin-left:19px}
+.dp-empty{font-size:13px;color:var(--t3);text-align:center;padding:16px 0}
+.add-ev{display:flex;gap:7px;margin-top:12px}
+.add-ev select{flex:1;font-size:13px;padding:9px 10px;border-radius:var(--rs);border:0.5px solid var(--bd2);background:var(--bg);color:var(--t1);font-family:var(--ff)}
+.last-action-form{background:var(--bg2);border-radius:var(--rs);padding:12px;margin-bottom:12px}
+.laf-title{font-size:13px;font-weight:500;color:var(--t1);margin-bottom:10px}
+.laf-row{display:flex;gap:8px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
+.laf-row label{font-size:12px;color:var(--t2);min-width:110px;flex-shrink:0}
+.laf-row input,.laf-row select{flex:1;font-size:12px;padding:8px 10px;border-radius:var(--rs);border:0.5px solid var(--bd2);background:var(--bg);color:var(--t1);font-family:var(--ff);min-width:120px}
+.ev-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.el-i{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2)}
+.el-d{width:8px;height:8px;border-radius:50%}
+
+/* SUIVI */
+.score-hero{background:var(--gl);border-radius:var(--r);padding:18px;text-align:center;margin-bottom:14px}
+.score-n{font-size:52px;font-weight:500;color:var(--g);line-height:1}
+.score-l{font-size:12px;color:var(--g);opacity:.75;margin-top:4px}
+.score-prog{height:8px;border-radius:4px;background:var(--gp);margin:12px auto 0;max-width:200px;overflow:hidden}
+.score-fill{height:100%;border-radius:4px;background:var(--g);transition:width .6s}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sc{background:var(--bg2);border-radius:var(--rs);padding:12px 13px}
+.sc-l{font-size:11px;color:var(--t3);margin-bottom:3px}
+.sc-v{font-size:20px;font-weight:500;color:var(--t1)}
+.sc-u{font-size:12px;color:var(--t2);font-weight:400}
+.mc-box{background:var(--bg2);border-radius:var(--r);border:0.5px solid var(--bd);padding:18px;margin-bottom:14px;display:none}
+.mc-box.open{display:block}
+.mc-t{font-size:17px;font-weight:500;color:var(--t1);margin-bottom:3px}
+.mc-s{font-size:12px;color:var(--t3);margin-bottom:18px}
+.mc-q{margin-bottom:14px}
+.mc-ql{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:8px}
+.mc-opts{display:flex;gap:8px}
+.mc-opt{flex:1;padding:13px 6px;border-radius:var(--r);border:0.5px solid var(--bd2);background:var(--bg);font-size:22px;cursor:pointer;text-align:center;transition:all .15s;font-family:var(--ff)}
+.mc-opt span{display:block;font-size:11px;color:var(--t2);margin-top:4px}
+.mc-opt.sg{background:var(--gl);border-color:var(--gm)}
+.mc-opt.sm{background:var(--am);border-color:var(--amb)}
+.mc-opt.sb{background:var(--co);border-color:var(--cob)}
+.mc-btns{display:flex;gap:8px;margin-top:16px}
+.hi-item{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r);padding:12px 14px;margin-bottom:7px}
+.hi-date{font-size:11px;color:var(--t3);margin-bottom:5px}
+.hi-m{display:flex;flex-wrap:wrap;gap:4px}
+
+/* INSTALL */
+.install-card{background:var(--g);border-radius:var(--r);padding:16px;margin-bottom:14px;display:none}
+.install-card.show{display:block}
+.ic-title{font-size:15px;font-weight:500;color:#fff;margin-bottom:6px}
+.ic-body{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;margin-bottom:12px}
+.ic-steps{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.ic-step{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff}
+.ic-step-n{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.ic-btn{background:#fff;color:var(--g);border:none;border-radius:var(--rs);padding:11px;font-size:13px;font-weight:500;cursor:pointer;width:100%;font-family:var(--ff)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pg.on>*{animation:fadeUp .22s ease both}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topbar">
+  <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C9 3 6 5.5 6 9c0 2.2.9 4 2.2 5.4L8 18h8l-.2-3.6C17.1 13 18 11.2 18 9c0-3.5-3-6-6-6z" fill="#639922"/><rect x="9" y="18" width="6" height="3" rx="2" fill="#3B6D11"/></svg></div>
+  <span class="appname">MaRoutine</span>
+  <span class="chip" id="chip" onclick="gp('diag',0)">Mon profil</span>
+  <span class="paused-chip" id="paused-chip">En pause</span>
+</div>
+
+<div class="pages">
+
+<!-- ══ DIAGNOSTIC ══ -->
+<div class="pg on" id="pg-diag">
+  <div class="diag-step on" id="ds-1">
+    <div class="step-hdr"><span class="step-num">1 / 6</span><div class="step-prog"><div class="step-fill" style="width:16%"></div></div></div>
+    <div class="step-q">Quel est ton type de cheveux ?</div>
+    <div class="step-hint">Observe la forme de tes boucles au naturel</div>
+    <div class="type-grid" id="tyg">
+      <div class="tybtn" data-t="3A" onclick="selTy(this,'3A')"><svg width="42" height="26" viewBox="0 0 42 26"><path d="M6 22C6 7 36 7 36 22" stroke="#aaa" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div class="tylbl">3A</div><div class="tysub">Boucles larges</div></div>
+      <div class="tybtn" data-t="3B" onclick="selTy(this,'3B')"><svg width="42" height="26" viewBox="0 0 42 26"><path d="M9 22C9 12 18 5 18 13C18 21 27 17 27 22" stroke="#aaa" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div class="tylbl">3B</div><div class="tysub">Boucles serrées</div></div>
+      <div class="tybtn" data-t="3C" onclick="selTy(this,'3C')"><svg width="42" height="26" viewBox="0 0 42 26"><path d="M6 22C6 17 10 12 10 18C10 24 14 13 14 19C14 25 18 14 18 20" stroke="#aaa" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><div class="tylbl">3C</div><div class="tysub">Frisettes</div></div>
+      <div class="tybtn" data-t="4A" onclick="selTy(this,'4A')"><svg width="42" height="26" viewBox="0 0 42 26"><path d="M4 22C4 18 7 13 7 19C7 25 10 16 10 22C10 28 13 15 13 21C13 27 16 16 16 22C16 28 19 15 19 21C19 27 22 16 22 22" stroke="#aaa" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div class="tylbl">4A</div><div class="tysub">Frisettes serrées</div></div>
+      <div class="tybtn" data-t="4B" onclick="selTy(this,'4B')"><svg width="42" height="26" viewBox="0 0 42 26"><path d="M4 22L8 13L12 22L16 11L20 22L24 11L28 22L32 13L38 22" stroke="#aaa" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tylbl">4B</div><div class="tysub">Zigzag serré</div></div>
+      <div class="tybtn" data-t="4C" onclick="selTy(this,'4C')"><svg width="42" height="26" viewBox="0 0 42 26"><path d="M3 22L6 15L9 22L12 12L15 22L18 11L21 22L24 12L27 22L30 15L33 22L36 17L40 22" stroke="#aaa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tylbl">4C</div><div class="tysub">Zigzag dense</div></div>
+    </div>
+    <div class="step-nav"><button class="btn-next" id="next-1" onclick="goStep(2)" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="diag-step" id="ds-2">
+    <div class="step-hdr"><span class="step-num">2 / 6</span><div class="step-prog"><div class="step-fill" style="width:33%"></div></div></div>
+    <div class="step-q">Comment sont tes cheveux en ce moment ?</div>
+    <div class="step-hint">Plusieurs choix possibles</div>
+    <div class="choice-list" id="state-list">
+      <div class="choice-item" data-s="naturel" onclick="togChoice(this)"><div class="choice-check"></div><span class="choice-icon">🌿</span><div><div class="choice-lbl">Naturels</div></div></div>
+      <div class="choice-item" data-s="colore" onclick="togChoice(this)"><div class="choice-check"></div><span class="choice-icon">🎨</span><div><div class="choice-lbl">Colorés</div><div class="choice-sub">Teinture, mèches, balayage</div></div></div>
+      <div class="choice-item" data-s="defrise" onclick="togChoice(this)"><div class="choice-check"></div><span class="choice-icon">〰️</span><div><div class="choice-lbl">Défrisés</div></div></div>
+      <div class="choice-item" data-s="locks" onclick="togChoice(this)"><div class="choice-check"></div><span class="choice-icon">🔒</span><div><div class="choice-lbl">Locks</div></div></div>
+      <div class="choice-item" data-s="coiffure-prot" onclick="togChoice(this)"><div class="choice-check"></div><span class="choice-icon">🪢</span><div><div class="choice-lbl">Coiffure protectrice</div><div class="choice-sub">Nattes, tresses, perruque, mèches</div></div></div>
+      <div class="choice-item" data-s="bigchop" onclick="togChoice(this)"><div class="choice-check"></div><span class="choice-icon">✂️</span><div><div class="choice-lbl">Big Chop</div></div></div>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="goStep(1)">← Retour</button><button class="btn-next" id="next-2" onclick="goStep(3)" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="diag-step" id="ds-3">
+    <div class="step-hdr"><span class="step-num">3 / 6</span><div class="step-prog"><div class="step-fill" style="width:50%"></div></div></div>
+    <div class="step-q">Quelle est ta porosité ?</div>
+    <div class="step-hint">La porosité = capacité de tes cheveux à absorber et retenir l'eau</div>
+    <div class="radio-list" id="poro-list">
+      <div class="radio-item" data-p="faible" onclick="selRadio(this,'poro')"><div class="radio-dot"></div><span class="radio-icon">💧</span><div><div class="radio-lbl">Faible</div><div class="choice-sub">L'eau perle, les produits pénètrent mal</div></div></div>
+      <div class="radio-item" data-p="moyenne" onclick="selRadio(this,'poro')"><div class="radio-dot"></div><span class="radio-icon">💦</span><div><div class="radio-lbl">Moyenne</div><div class="choice-sub">Hydratation facile et durable</div></div></div>
+      <div class="radio-item" data-p="haute" onclick="selRadio(this,'poro')"><div class="radio-dot"></div><span class="radio-icon">🌊</span><div><div class="radio-lbl">Élevée</div><div class="choice-sub">Absorbe vite mais sèche aussi vite</div></div></div>
+      <div class="radio-item" data-p="inconnue" onclick="selRadio(this,'poro')"><div class="radio-dot"></div><span class="radio-icon">🤷</span><div><div class="radio-lbl">Je ne sais pas</div><div class="choice-sub">On part sur une routine équilibrée</div></div></div>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="goStep(2)">← Retour</button><button class="btn-next" id="next-3" onclick="goStep(4)" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="diag-step" id="ds-4">
+    <div class="step-hdr"><span class="step-num">4 / 6</span><div class="step-prog"><div class="step-fill" style="width:66%"></div></div></div>
+    <div class="step-q">Ton objectif principal ?</div>
+    <div class="step-hint">Un seul choix — celui qui compte le plus maintenant</div>
+    <div class="radio-list" id="obj-list">
+      <div class="radio-item" data-o="hydratation" onclick="selRadio(this,'obj')"><div class="radio-dot"></div><span class="radio-icon">💧</span><div><div class="radio-lbl">Hydratation</div></div></div>
+      <div class="radio-item" data-o="pousse" onclick="selRadio(this,'obj')"><div class="radio-dot"></div><span class="radio-icon">📏</span><div><div class="radio-lbl">Pousse</div></div></div>
+      <div class="radio-item" data-o="retention" onclick="selRadio(this,'obj')"><div class="radio-dot"></div><span class="radio-icon">🛡️</span><div><div class="radio-lbl">Rétention de longueur</div></div></div>
+      <div class="radio-item" data-o="reparation" onclick="selRadio(this,'obj')"><div class="radio-dot"></div><span class="radio-icon">🔧</span><div><div class="radio-lbl">Réparation</div></div></div>
+      <div class="radio-item" data-o="cuirchevelu" onclick="selRadio(this,'obj')"><div class="radio-dot"></div><span class="radio-icon">🌱</span><div><div class="radio-lbl">Cuir chevelu</div></div></div>
+      <div class="radio-item" data-o="volume" onclick="selRadio(this,'obj')"><div class="radio-dot"></div><span class="radio-icon">✨</span><div><div class="radio-lbl">Volume</div></div></div>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="goStep(3)">← Retour</button><button class="btn-next" id="next-4" onclick="goStep(5)" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="diag-step" id="ds-5">
+    <div class="step-hdr"><span class="step-num">5 / 6</span><div class="step-prog"><div class="step-fill" style="width:83%"></div></div></div>
+    <div class="step-q">Ton problème principal ?</div>
+    <div class="step-hint">Un seul choix</div>
+    <div class="radio-list" id="prob-list">
+      <div class="radio-item" data-pr="secheresse" onclick="selRadio(this,'prob')"><div class="radio-dot"></div><span class="radio-icon">🏜️</span><div><div class="radio-lbl">Sécheresse</div></div></div>
+      <div class="radio-item" data-pr="casse" onclick="selRadio(this,'prob')"><div class="radio-dot"></div><span class="radio-icon">💔</span><div><div class="radio-lbl">Casse</div></div></div>
+      <div class="radio-item" data-pr="chute" onclick="selRadio(this,'prob')"><div class="radio-dot"></div><span class="radio-icon">🍂</span><div><div class="radio-lbl">Chute</div></div></div>
+      <div class="radio-item" data-pr="demangeaisons" onclick="selRadio(this,'prob')"><div class="radio-dot"></div><span class="radio-icon">❄️</span><div><div class="radio-lbl">Démangeaisons / pellicules</div></div></div>
+      <div class="radio-item" data-pr="aucun" onclick="selRadio(this,'prob')"><div class="radio-dot"></div><span class="radio-icon">✅</span><div><div class="radio-lbl">Aucun problème particulier</div></div></div>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="goStep(4)">← Retour</button><button class="btn-next" id="next-5" onclick="goStep(6)" disabled>Continuer →</button></div>
+  </div>
+
+  <div class="diag-step" id="ds-6">
+    <div class="step-hdr"><span class="step-num">6 / 6</span><div class="step-prog"><div class="step-fill" style="width:100%"></div></div></div>
+    <div class="step-q">Combien de fois laves-tu tes cheveux ?</div>
+    <div class="step-hint">Ta fréquence actuelle de wash day</div>
+    <div class="radio-list" id="freq-list">
+      <div class="radio-item" data-f="hebdo" onclick="selRadio(this,'freq')"><div class="radio-dot"></div><span class="radio-icon">📅</span><div><div class="radio-lbl">1x par semaine</div></div></div>
+      <div class="radio-item" data-f="bimensuel" onclick="selRadio(this,'freq')"><div class="radio-dot"></div><span class="radio-icon">🗓️</span><div><div class="radio-lbl">Toutes les 2 semaines</div></div></div>
+      <div class="radio-item" data-f="rarement" onclick="selRadio(this,'freq')"><div class="radio-dot"></div><span class="radio-icon">⏳</span><div><div class="radio-lbl">Rarement</div></div></div>
+    </div>
+    <div class="step-nav"><button class="btn-back" onclick="goStep(5)">← Retour</button><button class="btn-next" id="next-6" onclick="finishDiag()" disabled>Voir mon résultat ✨</button></div>
+  </div>
+
+  <div class="diag-step" id="ds-recap">
+    <div class="recap-card" id="recap-card"><div class="recap-hdr" id="recap-hdr">Ton profil</div><div class="recap-body" id="recap-body"></div><div class="recap-tags" id="recap-tags"></div></div>
+    <div id="diag-alerts"></div>
+    <button class="btn" onclick="gp('routine',1)">Voir ma routine →</button>
+    <button class="btn-ghost" onclick="goStep(1)">Refaire le diagnostic</button>
+    <div class="pb"></div>
+  </div>
+</div>
+
+<!-- ══ ROUTINE ══ -->
+<div class="pg" id="pg-routine">
+  <!-- Pause -->
+  <div class="pause-bar" id="pause-bar" onclick="togglePause()">
+    <div><div class="pause-lbl" id="pause-lbl">Mettre la routine en pause</div><div style="font-size:11px;color:var(--amd);margin-top:2px" id="pause-sub">En coiffure protectrice ou besoin de pause ?</div></div>
+    <div class="toggle-sw" id="pause-toggle"></div>
+  </div>
+
+  <div id="routine-main"></div>
+  <div class="pb"></div>
+</div>
+
+<!-- ══ PRODUITS ══ -->
+<div class="pg" id="pg-produits">
+  <div class="prod-read">
+    <div class="pr-title">🔍 Comment lire un produit</div>
+    <div class="pr-rule"><div class="pr-n">1</div><span>Les 5 premiers ingrédients = 80 % du produit</span></div>
+    <div class="pr-rule"><div class="pr-n">2</div><span>1er ingrédient = <strong>Aqua</strong> pour tout produit hydratant</span></div>
+    <div class="pr-rule"><div class="pr-n">3</div><span>À éviter : <strong>SLS, SLES, Alcohol denat., Mineral oil, Dimethicone</strong></span></div>
+    <div class="pr-rule"><div class="pr-n">4</div><span>Bons signes : <strong>Glycerin, Aloe, Panthenol, Cetyl alcohol, Karité</strong></span></div>
+  </div>
+  <div class="pca">
+    <div class="pca-t">🧪 Ce produit est-il adapté ?</div>
+    <textarea class="pca-inp" id="pca-inp" placeholder="Colle ici la liste INCI de ton produit (sur l'emballage ou INCI Beauty)..."></textarea>
+    <button class="btn" onclick="checkProd()">Analyser</button>
+    <div class="pca-res" id="pca-res"></div>
+  </div>
+  <p class="sec">Produits recommandés pour ton profil</p>
+  <div id="prod-cats"></div>
+  <div class="pb"></div>
+</div>
+
+<!-- ══ CALENDRIER ══ -->
+<div class="pg" id="pg-cal">
+  <div class="cal-stats">
+    <div class="cst"><div class="cst-v" id="streak-v">0</div><div class="cst-l">🔥 Streak</div></div>
+    <div class="cst"><div class="cst-v" id="prog-pct">0%</div><div class="cst-l">✅ Ce mois</div></div>
+    <div class="cst"><div class="cst-v" id="next-wd-v">—</div><div class="cst-l">📅 Prochain WD</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-top"><span id="prog-lbl">Progression du mois</span><span id="prog-frac">0 / 0</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Notif banner -->
+  <div class="notif-b" id="wash-notif">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#3B6D11" stroke-width="1.3"/><path d="M8 4v5M8 10.5v.5" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <div><div class="notif-t" id="notif-msg">Wash day demain !</div><div class="notif-s" id="notif-sub">Pense à préparer ton bain d'huile ce soir 🌿</div></div>
+  </div>
+
+  <!-- Dernier soin -->
+  <div class="last-action-form">
+    <div class="laf-title">📌 Ajouter mon dernier soin</div>
+    <div class="laf-row"><label>Type de soin</label>
+      <select id="laf-type">
+        <option value="">Choisir...</option>
+        <option value="lavage-hydra">💧 Wash day hydratation</option>
+        <option value="lavage-clarifiant">🧼 Wash day clarifiant</option>
+        <option value="lavage-reparation">🧬 Wash day réparation</option>
+        <option value="lavage-poudre">🌿 Wash day poudres</option>
+        <option value="coupe">✂️ Coupure de pointes</option>
+        <option value="couleur">🎨 Couleur / Retouche</option>
+        <option value="defrisage">〰️ Défrisage</option>
+        <option value="retwist">🔒 Retwist</option>
+        <option value="coiffure-prot">🪢 Pose coiffure protectrice</option>
+      </select>
+    </div>
+    <div class="laf-row"><label>Date</label><input type="date" id="laf-date"></div>
+    <button class="btn-sm" onclick="addLastAction()" style="margin-top:4px">Enregistrer et adapter le calendrier</button>
+  </div>
+
+  <div class="cal-hdr">
+    <button class="cal-nav" onclick="chM(-1)">←</button>
+    <div class="cal-mlbl" id="cal-mlbl">Avril 2026</div>
+    <button class="cal-nav" onclick="chM(1)">→</button>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+
+  <div class="dp" id="dp">
+    <div class="dp-hd"><div class="dp-date" id="dp-date">—</div><button class="dp-close" onclick="closeDP()">×</button></div>
+    <div id="dp-tasks"></div>
+    <div class="add-ev">
+      <select id="dp-ev-type">
+        <option value="">+ Ajouter une action</option>
+        <option value="lavage-hydra">💧 Wash day hydratation</option>
+        <option value="lavage-clarifiant">🧼 Wash day clarifiant</option>
+        <option value="lavage-reparation">🧬 Wash day réparation</option>
+        <option value="lavage-poudre">🌿 Wash day poudres</option>
+        <option value="hydratation">💦 Réhydratation</option>
+        <option value="soin-cuir">🌱 Soin cuir chevelu</option>
+        <option value="coupe">✂️ Coupure de pointes</option>
+        <option value="retwist">🔒 Retwist</option>
+        <option value="coiffure-prot">🪢 Coiffure protectrice</option>
+        <option value="couleur">🎨 Couleur</option>
+        <option value="defrisage">〰️ Défrisage</option>
+      </select>
+      <button class="btn-sm" onclick="addCalEv()">Ajouter</button>
+    </div>
+  </div>
+
+  <div class="ev-legend">
+    <div class="el-i"><div class="el-d" style="background:#639922"></div>WD hydratation</div>
+    <div class="el-i"><div class="el-d" style="background:#378ADD"></div>WD clarifiant</div>
+    <div class="el-i"><div class="el-d" style="background:#D4537E"></div>WD réparation</div>
+    <div class="el-i"><div class="el-d" style="background:#7F77DD"></div>WD poudres</div>
+    <div class="el-i"><div class="el-d" style="background:#5DCAA5"></div>Hydratation</div>
+    <div class="el-i"><div class="el-d" style="background:#EF9F27"></div>Style / Coupe</div>
+  </div>
+  <div class="pb"></div>
+</div>
+
+<!-- ══ SUIVI ══ -->
+<div class="pg" id="pg-suivi">
+  <div class="mc-box" id="mc-box">
+    <div class="mc-t">Comment vont tes cheveux ? 🌿</div>
+    <div class="mc-s">3 questions · 10 secondes</div>
+    <div class="mc-q"><div class="mc-ql">Hydratation ressentie</div><div class="mc-opts"><div class="mc-opt" onclick="selMC(this,'hyd',1)">😐<span>Secs</span></div><div class="mc-opt" onclick="selMC(this,'hyd',2)">🙂<span>Normaux</span></div><div class="mc-opt" onclick="selMC(this,'hyd',3)">😍<span>Hydratés</span></div></div></div>
+    <div class="mc-q"><div class="mc-ql">Casse observée</div><div class="mc-opts"><div class="mc-opt" onclick="selMC(this,'casse',3)">✅<span>Aucune</span></div><div class="mc-opt" onclick="selMC(this,'casse',2)">😐<span>Un peu</span></div><div class="mc-opt" onclick="selMC(this,'casse',1)">😬<span>Beaucoup</span></div></div></div>
+    <div class="mc-q"><div class="mc-ql">Aspect général</div><div class="mc-opts"><div class="mc-opt" onclick="selMC(this,'aspect',1)">😐<span>Terne</span></div><div class="mc-opt" onclick="selMC(this,'aspect',2)">🙂<span>Correct</span></div><div class="mc-opt" onclick="selMC(this,'aspect',3)">✨<span>Brillant</span></div></div></div>
+    <div class="mc-btns"><button class="btn" style="flex:1;margin-top:0" onclick="submitMC()">Enregistrer</button><button class="btn-ghost" style="width:auto;margin-top:0;padding:13px 14px" onclick="closeMC()">Annuler</button></div>
+  </div>
+  <div class="score-hero">
+    <div class="score-n" id="score-n">—</div>
+    <div class="score-l">Score capillaire du mois</div>
+    <div class="score-prog"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+    <div style="font-size:13px;color:var(--g);font-weight:500;margin-top:10px">🔥 <span id="streak-s">0</span> jours consécutifs</div>
+  </div>
+  <div class="sgrid">
+    <div class="sc"><div class="sc-l">Hydratation</div><div class="sc-v" id="sv-hyd">—</div></div>
+    <div class="sc"><div class="sc-l">Casse</div><div class="sc-v" id="sv-casse">—</div></div>
+    <div class="sc"><div class="sc-l">Aspect</div><div class="sc-v" id="sv-aspect">—</div></div>
+    <div class="sc"><div class="sc-l">Wash days</div><div class="sc-v"><span id="sv-wd">0</span><span class="sc-u"> ce mois</span></div></div>
+  </div>
+  <p class="sec">Historique</p>
+  <div id="hist-list"><div style="font-size:13px;color:var(--t3);text-align:center;padding:16px">Complète ta première routine pour voir l'historique ici ✨</div></div>
+  <button class="btn-ghost" onclick="openMC()">+ Nouveau check-in</button>
+  <div class="pb"></div>
+</div>
+
+</div><!-- /pages -->
+
+<nav class="nav">
+  <button class="nb on" id="nb-0" onclick="gp('diag',0)"><svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 7.5v4l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Diagnostic<div class="nb-pip"></div></button>
+  <button class="nb" id="nb-1" onclick="gp('routine',1)"><svg viewBox="0 0 22 22" fill="none"><path d="M5 7h12M5 11h12M5 15h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Routine<div class="nb-pip"></div></button>
+  <button class="nb" id="nb-2" onclick="gp('produits',2)"><svg viewBox="0 0 22 22" fill="none"><path d="M8 3h6l2 5H6L8 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="8" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>Produits<div class="nb-pip"></div></button>
+  <button class="nb" id="nb-3" onclick="gp('cal',3)"><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 2v4M15 2v4M3 9h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Calendrier<div class="nb-pip"></div></button>
+  <button class="nb" id="nb-4" onclick="gp('suivi',4)"><svg viewBox="0 0 22 22" fill="none"><path d="M4 16l4-5 4 3 4-8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Suivi<div class="nb-pip"></div></button>
+</nav>
+</div>
+
+<script>
+// ══════════════════════════════
+// STATE
+// ══════════════════════════════
+var P={type:'',poro:'',states:new Set(),obj:'',prob:'',freq:'',done:false};
+var isPaused=false;
+var streak=0,monthDone=0;
+var calY=2026,calM=3,selDay=null;
+var calEvs=[];
+var doneMap={};
+var mcV={};
+var mcHistory=[];
+var lastActions={};// {type: date}
+
+// ── WASH DAY DEFINITIONS ──
+var WD_TYPES={
+  'lavage-hydra':{
+    emoji:'💧',label:'Wash day Hydratation',color:'#639922',
+    freq:'1x/semaine',
+    goal:'Maintenir l\'hydratation de la fibre capillaire.',
+    steps:[
+      {n:1,name:'Prépoo — bain d\'huile',time:'30 min (veille de préférence)',desc:'Huile de ricin + huile d\'avocat ou de coco, section par section. Bonnet plastique puis satin toute la nuit. Protège la fibre avant le shampoing.'},
+      {n:2,name:'Shampoing doux sans sulfates',time:'10–15 min',desc:'Presser doucement sans frotter. Decyl glucoside ou cocamidopropyl betaine en tête de liste INCI.'},
+      {n:3,name:'Après-shampoing démêlant',time:'10–15 min',desc:'Grande quantité, peigne à dents larges de la pointe vers la racine. Rincer à l\'eau froide pour fermer la cuticule.'},
+      {n:4,name:'Masque hydratant (deep conditioning)',time:'20–40 min sous chaleur',desc:'Riche en glycérine, aloe vera, karité. Casque chauffant, bonnet chauffant ou serviette chaude.'},
+      {n:5,name:'Leave-in',time:'5 min',desc:'Sur cheveux encore humides, section par section. Reste dans les cheveux sans rinçage.'},
+      {n:6,name:'Huile végétale',time:'5 min',desc:'Jojoba, avocat ou ricin selon porosité. 2e étape LOC.'},
+      {n:7,name:'Crème + scellage des pointes',time:'5–10 min',desc:'Crème au karité ou beurre végétal. Puis quelques gouttes de ricin pur sur les pointes. Dernier scellage.'}
+    ],
+    warning:null
+  },
+  'lavage-clarifiant':{
+    emoji:'🧼',label:'Wash day Clarifiant',color:'#378ADD',
+    freq:'Toutes les 3–4 semaines',
+    goal:'Éliminer les résidus, build-up et minéraux de l\'eau. Repartir sur une base saine.',
+    steps:[
+      {n:1,name:'Shampoing clarifiant',time:'10–15 min',desc:'Formule spéciale "clarifying" ou bicarbonate / acide citrique. Rincer abondamment à l\'eau tiède.'},
+      {n:2,name:'Masque hydratant profond',time:'30–45 min sous chaleur',desc:'Après le clarifiant, les cheveux sont décapés : masque très riche obligatoire. C\'est le moment d\'utiliser ton masque le plus intensif.'},
+      {n:3,name:'Leave-in',time:'5 min',desc:'Sur cheveux humides.'},
+      {n:4,name:'Huile végétale + crème',time:'10 min',desc:'LOC complet pour compenser le décapage.'}
+    ],
+    warning:'⚠️ Toujours suivre avec une hydratation intensive. Ne jamais faire de clarifiant sans masque hydratant derrière.'
+  },
+  'lavage-reparation':{
+    emoji:'🧬',label:'Wash day Réparation',color:'#D4537E',
+    freq:'Toutes les 2–4 semaines',
+    goal:'Renforcer la fibre fragilisée, reconstruire les liaisons kératinées.',
+    steps:[
+      {n:1,name:'Prépoo léger',time:'20–30 min',desc:'Huile légère seulement (jojoba, amande douce). Pas d\'huile épaisse avant un soin protéiné.'},
+      {n:2,name:'Shampoing doux',time:'10 min',desc:'Surface propre pour maximiser la pénétration des protéines.'},
+      {n:3,name:'Soin protéiné ou bond repair',time:'15–30 min sans chaleur',desc:'Masque kératine, soie hydrolysée ou traitement bond repair. Chercher : hydrolyzed keratin, bis-aminopropyl diglycol dimaleate (bond repair).'},
+      {n:4,name:'Masque hydratant — obligatoire',time:'15–20 min',desc:'Toujours après les protéines : équilibre hydratation/protéines. Les protéines seules rendent les cheveux cassants.'},
+      {n:5,name:'Leave-in',time:'5 min',desc:'Sur cheveux humides.'},
+      {n:6,name:'Huile + crème',time:'10 min',desc:'LOC complet.'}
+    ],
+    warning:'⚠️ Ne pas abuser des protéines : max 1x/semaine. Risque de rigidité et de casse si surcharge protéinée.'
+  },
+  'lavage-poudre':{
+    emoji:'🌿',label:'Wash day Poudres',color:'#7F77DD',
+    freq:'1 à 2x par mois',
+    goal:'Soin naturel profond, stimuler la pousse, renforcer et nourrir avec des actifs ayurvédiques.',
+    steps:[
+      {n:1,name:'Préparation du masque poudre',time:'10 min',desc:'Mélanger : 2 cs brahmi + 1 cs amla + 1 cs fenugrec trempé (1 nuit) + eau de rose ou hydrolat + 1 cs ricin. Consistance yaourt. Laisser gonfler 5 min.'},
+      {n:2,name:'Application',time:'15–20 min',desc:'Sur cheveux légèrement humides, section par section. Masser le cuir chevelu. Du cuir chevelu vers les pointes.'},
+      {n:3,name:'Pose sous bonnet',time:'30–45 min',desc:'Bonnet plastique + bonnet satin. Température ambiante ou 10 min chaleur douce max.'},
+      {n:4,name:'Rinçage + co-wash doux',time:'10–15 min',desc:'Rincer abondamment (les poudres partent lentement). Co-wash ou shampoing très doux. Ne pas clarifier après les poudres.'},
+      {n:5,name:'Masque hydratant',time:'20 min',desc:'Compléter avec un masque hydratant pour sceller les bénéfices des poudres.'},
+      {n:6,name:'Leave-in + huile + crème',time:'10 min',desc:'LOC complet.'}
+    ],
+    warning:null
+  }
+};
+
+// EV CONFIG
+var EVC={'lavage-hydra':'#639922','lavage-clarifiant':'#378ADD','lavage-reparation':'#D4537E','lavage-poudre':'#7F77DD','hydratation':'#5DCAA5','soin-cuir':'#1D9E75','coupe':'#EF9F27','retwist':'#EF9F27','coiffure-prot':'#EF9F27','couleur':'#D85A30','defrisage':'#D85A30'};
+var EVL={'lavage-hydra':'Wash day Hydratation','lavage-clarifiant':'Wash day Clarifiant','lavage-reparation':'Wash day Réparation','lavage-poudre':'Wash day Poudres','hydratation':'Réhydratation','soin-cuir':'Soin cuir chevelu','coupe':'Coupure de pointes','retwist':'Retwist','coiffure-prot':'Coiffure protectrice','couleur':'Couleur / Retouche','defrisage':'Défrisage'};
+var EVSteps={
+  hydratation:['Vaporiser eau ou hydrolat','Appliquer leave-in sur les longueurs','Sceller avec huile légère puis crème'],
+  'soin-cuir':['Masser huile de soin (ricin, neem, romarin) sur scalp','Laisser poser 20 min','Shampoing doux si nécessaire'],
+  coupe:['Démêler soigneusement','Étirer chaque section pour repérer les fourches','Couper ¼ à ½ cm sur cheveux tendus'],
+  retwist:['Hydrater avant retwist','Retwister section par section','Huile légère sur toute la longueur'],
+  'coiffure-prot':['Retrait avec soin si ancienne coiffure','Wash day hydratant','Installer avec tension légère à la racine'],
+  couleur:['Soin protéiné 1 semaine avant','Application couleur sans ammoniaque si possible','Bond repair + masque hydratant après'],
+  defrisage:['Ne pas laver 48h avant','Appliquer sur cheveux secs et propres','Bond repair + deep conditioning après']
+};
+var EVTimes={'lavage-hydra':'2h30–3h','lavage-clarifiant':'1h30–2h','lavage-reparation':'2h–2h30','lavage-poudre':'1h30–2h','hydratation':'10–15 min','soin-cuir':'30–45 min','coupe':'30–45 min','retwist':'1h–3h','coiffure-prot':'2h–4h','couleur':'2h–3h','defrisage':'2h–3h'};
+
+// Soins delays (days between)
+var CARE_INTERVALS={'coupe':70,'couleur':56,'defrisage':90,'retwist':28,'coiffure-prot':56};
+
+// ══════════════════════════════
+// PERSIST
+// ══════════════════════════════
+function save(){
+  try{
+    localStorage.setItem('mr-p',JSON.stringify({type:P.type,poro:P.poro,states:[...P.states],obj:P.obj,prob:P.prob,freq:P.freq,done:P.done}));
+    localStorage.setItem('mr-evs',JSON.stringify(calEvs));
+    localStorage.setItem('mr-done',JSON.stringify(doneMap));
+    localStorage.setItem('mr-streak',streak+'');
+    localStorage.setItem('mr-md',monthDone+'');
+    localStorage.setItem('mr-paused',isPaused+'');
+    localStorage.setItem('mr-lastacts',JSON.stringify(lastActions));
+    localStorage.setItem('mr-hist',JSON.stringify(mcHistory));
+  }catch(e){}
+}
+function load(){
+  try{
+    var pd=localStorage.getItem('mr-p');
+    if(pd){var d=JSON.parse(pd);P.type=d.type||'';P.poro=d.poro||'';P.states=new Set(d.states||[]);P.obj=d.obj||'';P.prob=d.prob||'';P.freq=d.freq||'';P.done=d.done||false;}
+    var ed=localStorage.getItem('mr-evs');if(ed)calEvs=JSON.parse(ed);
+    var dd=localStorage.getItem('mr-done');if(dd)doneMap=JSON.parse(dd);
+    streak=parseInt(localStorage.getItem('mr-streak')||'0');
+    monthDone=parseInt(localStorage.getItem('mr-md')||'0');
+    isPaused=localStorage.getItem('mr-paused')==='true';
+    var la=localStorage.getItem('mr-lastacts');if(la)lastActions=JSON.parse(la);
+    var mh=localStorage.getItem('mr-hist');if(mh)mcHistory=JSON.parse(mh);
+  }catch(e){}
+}
+
+// ══════════════════════════════
+// NAV
+// ══════════════════════════════
+var PGS=['diag','routine','produits','cal','suivi'];
+function gp(id,idx){
+  PGS.forEach(function(p){document.getElementById('pg-'+p).classList.remove('on');});
+  for(var i=0;i<5;i++)document.getElementById('nb-'+i).classList.remove('on');
+  document.getElementById('pg-'+id).classList.add('on');
+  document.getElementById('nb-'+idx).classList.add('on');
+  if(id==='routine')renderRoutine();
+  if(id==='produits')renderProduits();
+  if(id==='cal')buildCal();
+  if(id==='suivi')renderSuivi();
+}
+
+// ══════════════════════════════
+// DIAGNOSTIC
+// ══════════════════════════════
+var curStep=1;
+function goStep(n){
+  var prev='ds-'+curStep;
+  document.getElementById(prev).classList.remove('on');
+  var next='ds-'+n;
+  document.getElementById(next).classList.add('on');
+  curStep=n;
+  document.getElementById('pg-diag').scrollTop=0;
+}
+
+function selTy(el,t){
+  document.querySelectorAll('.tybtn').forEach(function(b){b.classList.remove('on');b.querySelectorAll('path').forEach(function(p){p.setAttribute('stroke','#aaa');});});
+  el.classList.add('on');el.querySelectorAll('path').forEach(function(p){p.setAttribute('stroke','#3B6D11');});
+  P.type=t;document.getElementById('next-1').disabled=false;save();
+}
+function togChoice(el){
+  var s=el.dataset.s;el.classList.toggle('on');
+  if(el.classList.contains('on'))P.states.add(s);else P.states.delete(s);
+  document.getElementById('next-2').disabled=P.states.size===0;save();
+}
+function selRadio(el,group){
+  var list=el.closest('.radio-list');
+  list.querySelectorAll('.radio-item').forEach(function(r){r.classList.remove('on');});
+  el.classList.add('on');
+  if(group==='poro'){P.poro=el.dataset.p;document.getElementById('next-3').disabled=false;}
+  if(group==='obj'){P.obj=el.dataset.o;document.getElementById('next-4').disabled=false;}
+  if(group==='prob'){P.prob=el.dataset.pr;document.getElementById('next-5').disabled=false;}
+  if(group==='freq'){P.freq=el.dataset.f;document.getElementById('next-6').disabled=false;}
+  save();
+}
+
+function finishDiag(){
+  P.done=true;save();
+  buildRecap();
+  if(calEvs.length===0)generateSmartCal();
+  goStep('recap');
+  updateChip();
+}
+
+function buildRecap(){
+  var poroL={faible:'Faible',moyenne:'Moyenne',haute:'Élevée',inconnue:'Inconnue'};
+  var stateL={naturel:'Naturels',colore:'Colorés',defrise:'Défrisés',locks:'Locks','coiffure-prot':'Coiffure protectrice',bigchop:'Big Chop'};
+  var objL={hydratation:'Hydratation',pousse:'Pousse',retention:'Rétention',reparation:'Réparation',cuirchevelu:'Cuir chevelu',volume:'Volume'};
+  var stateStr=[...P.states].map(function(s){return stateL[s]||s;}).join(', ');
+  document.getElementById('recap-hdr').textContent='Profil · '+P.type+' · Porosité '+poroL[P.poro];
+  var bodyMap={
+    '4C-haute':'Cheveux en zigzag très dense, cuticule très ouverte — l\'hydratation s\'évapore vite. Scellage quotidien indispensable.',
+    '4C-moyenne':'Type 4C avec bonne absorption. LOC régulier et protection nocturne sont tes meilleurs alliés.',
+    '4C-faible':'Type 4C, cuticule fermée. Vapeur ou chaleur avant les soins pour ouvrir la cuticule.',
+    '4B-haute':'Cheveux zigzag serrés, cuticule ouverte. Hydratation quotidienne et scellage systématique.',
+    '4B-moyenne':'Type 4B équilibré. Routine LOC et deep conditioning régulier.',
+    '4B-faible':'Type 4B, cuticule fermée. Méthode LCO et vapeur avant les soins.',
+    default:'Cheveux bouclés à crépus nécessitant une routine régulière d\'hydratation et de protection.'
+  };
+  var bk=P.type+'-'+P.poro;
+  var body=(bodyMap[bk]||bodyMap.default);
+  if(P.states.has('colore'))body+=' Cheveux colorés : bond repair essentiel.';
+  if(P.states.has('bigchop'))body+=' Big Chop : focus hydratation et croissance.';
+  document.getElementById('recap-body').textContent=body;
+  var tags=['Type '+P.type,'Porosité '+poroL[P.poro],stateStr,'Objectif : '+objL[P.obj]];
+  if(P.prob&&P.prob!=='aucun')tags.push('Problème : '+P.prob);
+  document.getElementById('recap-tags').innerHTML=tags.map(function(t){return '<span class="recap-tag">'+t+'</span>';}).join('');
+  var al=document.getElementById('diag-alerts');al.innerHTML='';
+  var alerts=[];
+  if(P.states.has('colore'))alerts.push({c:'warn',m:'Colorés : bond repair après chaque coloration, protéines hebdo, shampoing sulfate-free.'});
+  if(P.states.has('defrise'))alerts.push({c:'danger',m:'Défrisés : pas de nouveau traitement chimique avant 3 mois. Soins reconstructeurs prioritaires.'});
+  if(P.states.has('locks'))alerts.push({c:'info',m:'Locks : wash day tous les 5–7 jours, huiles légères, retwist selon maturité.'});
+  if(P.states.has('coiffure-prot'))alerts.push({c:'info',m:'Coiffure protectrice : hydrater le cuir chevelu visible tous les 5–7 jours. Retrait après 6–8 semaines max.'});
+  if(P.states.has('bigchop'))alerts.push({c:'info',m:'Big Chop : pas de coupure de pointes avant 3 mois. Focus hydratation et croissance.'});
+  if(P.prob==='chute')alerts.push({c:'warn',m:'Chute : massages scalp quotidiens + huile de romarin. Compléments : zinc, biotine, fer. Consulter un dermatologue si persistant.'});
+  if(P.prob==='demangeaisons')alerts.push({c:'warn',m:'Démangeaisons : huile de neem ou tea tree diluée sur le scalp. Shampoing antipelliculaire doux 1x/sem.'});
+  alerts.forEach(function(a){var d=document.createElement('div');d.className=a.c;d.style.marginBottom='8px';d.textContent=a.m;al.appendChild(d);});
+}
+
+function updateChip(){
+  var poroL={faible:'F',moyenne:'M',haute:'H',inconnue:'?'};
+  if(P.done&&P.type)document.getElementById('chip').textContent=P.type+(P.poro?' · '+poroL[P.poro]:'')+' · '+P.obj;
+  else document.getElementById('chip').textContent='Mon profil';
+}
+
+// ══════════════════════════════
+// ROUTINE
+// ══════════════════════════════
+function togglePause(){
+  isPaused=!isPaused;save();
+  var bar=document.getElementById('pause-bar');
+  var tog=document.getElementById('pause-toggle');
+  var lbl=document.getElementById('pause-lbl');
+  var sub=document.getElementById('pause-sub');
+  var chip=document.getElementById('paused-chip');
+  if(isPaused){
+    bar.classList.add('active');tog.classList.add('on');
+    lbl.textContent='Routine en pause — reprendre ?';
+    sub.textContent='Aucun rappel actif pendant la pause';
+    sub.style.color='var(--g)';chip.style.display='inline-block';
+  }else{
+    bar.classList.remove('active');tog.classList.remove('on');
+    lbl.textContent='Mettre la routine en pause';
+    sub.textContent='En coiffure protectrice ou besoin de pause ?';
+    sub.style.color='var(--amd)';chip.style.display='none';
+  }
+  buildCal();
+}
+
+function getWashRotation(){
+  // Build rotation based on profile
+  var isHighDamage=P.states.has('colore')||P.states.has('defrise');
+  var needsRepair=P.obj==='reparation'||P.prob==='casse'||isHighDamage;
+  var needsPoudre=P.obj==='pousse'||P.obj==='cuirchevelu';
+  var rotation=[];
+  // Always: hydration base
+  rotation.push('lavage-hydra');
+  if(needsRepair) rotation.push('lavage-reparation');
+  else rotation.push('lavage-hydra');
+  // Clarifiant every 3-4 weeks
+  rotation.push('lavage-clarifiant');
+  if(needsPoudre) rotation.push('lavage-poudre');
+  else rotation.push('lavage-hydra');
+  return rotation;
+}
+
+function renderRoutine(){
+  var main=document.getElementById('routine-main');
+  if(!P.done){
+    main.innerHTML='<div class="info">Complète ton diagnostic pour obtenir ta routine personnalisée.</div><button class="btn" onclick="gp(\'diag\',0)">Faire mon diagnostic →</button>';
+    return;
+  }
+  if(isPaused){
+    main.innerHTML='<div class="warn">Routine en pause. Reprends quand tu es prête 🌿</div>';
+    return;
+  }
+
+  var html='';
+  // Summary banner
+  var poroL={faible:'Faible',moyenne:'Moyenne',haute:'Élevée',inconnue:'Inconnue'};
+  html+='<div class="card" style="background:var(--gl);border-color:var(--gm);margin-bottom:14px"><div style="font-size:14px;font-weight:500;color:var(--g);margin-bottom:4px">Routine adaptée · '+P.type+' · Porosité '+poroL[P.poro]+'</div><div style="font-size:12px;color:var(--g);opacity:.85;line-height:1.6">Objectif : '+P.obj+' · Problème : '+P.prob+'<br>Fréquence recommandée : '+(P.freq==='hebdo'?'Wash day 1x/semaine':P.freq==='bimensuel'?'Wash day toutes les 2 semaines':'Wash day 1–2x/mois')+'</div></div>';
+
+  // Rehydratation
+  var rehydra=P.poro==='haute'?'Tous les 2 jours — LOC léger + scellage pointes (10 min)':P.poro==='faible'?'Tous les 4 jours — hydrolat + crème légère':'Tous les 3 jours — vaporiser eau + crème légère';
+  html+='<div class="rehydra-strip"><div class="rh-ic"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5C5 4 3 5.5 3 8a3.5 3.5 0 007 0C10 5.5 8 4 6.5 1.5z" stroke="#085041" stroke-width="1.2" fill="none"/></svg></div><div><div class="rh-t">Réhydratation entre les wash days</div><div class="rh-s">'+rehydra+'</div></div></div>';
+
+  // Wash day types
+  html+='<p class="sec">Tes types de wash day</p>';
+  var rotation=getWashRotation();
+  var seen=new Set();
+  rotation.forEach(function(wdKey){
+    if(seen.has(wdKey))return;
+    seen.add(wdKey);
+    var wd=WD_TYPES[wdKey];
+    if(!wd)return;
+    html+='<div class="wd-type-card" id="wdc-'+wdKey+'" onclick="togWD(this)">';
+    html+='<div class="wd-type-hd"><span class="wd-emoji">'+wd.emoji+'</span><div><div class="wd-name">'+wd.label+'</div><div class="wd-freq">'+wd.freq+'</div></div></div>';
+    html+='<div class="wd-body"><div class="wd-goal">'+wd.goal+'</div><div class="wd-steps-list">';
+    wd.steps.forEach(function(s){
+      html+='<div class="wd-step"><div class="ws-num">'+s.n+'</div><div><div class="ws-name">'+s.name+'</div><div class="ws-desc">'+s.desc+'</div><div class="ws-time">'+s.time+'</div></div></div>';
+    });
+    html+='</div>';
+    if(wd.warning)html+='<div class="wd-warning">'+wd.warning+'</div>';
+    html+='</div></div>';
+  });
+
+  // Quotidienne
+  html+='<p class="sec" style="margin-top:4px">Routine quotidienne <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--t3)">10–15 min</span></p>';
+  var dailySteps=[
+    {color:'#639922',name:'Hydratation LOC',time:'5–8 min',desc:P.poro==='haute'?'Eau → huile végétale (ricin) → crème épaisse (karité). Insister sur les pointes. Double couche si cheveux encore secs.':P.poro==='faible'?'Hydrolat → crème légère → huile légère (jojoba). Méthode LCO si porosité faible.':'Eau → huile végétale légère → crème hydratante. Section par section.'},
+    {color:'#3B6D11',name:'Protection nocturne',time:'2 min',desc:'Bonnet satin double couche ou taie d\'oreiller en soie. Option ananas : chignon lâche haut sous le bonnet. Sans bonnet = -30 % d\'hydratation la nuit.'}
+  ];
+  if(P.obj==='pousse'||P.obj==='cuirchevelu'){
+    dailySteps.unshift({color:'#1D9E75',name:'Massage cuir chevelu',time:'2–3 min',desc:'Bout des doigts en petits cercles sur tout le scalp. Quelques gouttes d\'huile de romarin diluée dans jojoba. 2 min/jour = résultats réels après 3 mois.'});
+  }
+  dailySteps.forEach(function(s,i){
+    html+='<div class="daily-strip"><div class="ds-hd" onclick="togDS(this)"><div class="ds-dot" style="background:'+s.color+'"></div><div class="ds-title">'+s.name+'</div><div class="ds-time">'+s.time+'</div><span class="ds-arr">▸</span></div><div class="ds-body"><div class="ds-desc">'+s.desc+'</div></div></div>';
+  });
+
+  html+='<button class="btn-ghost" style="margin-top:10px" onclick="openMCFull()">✓ Enregistrer l\'état de mes cheveux aujourd\'hui</button>';
+  main.innerHTML=html;
+}
+
+function togWD(card){
+  var wasActive=card.classList.contains('active');
+  document.querySelectorAll('.wd-type-card').forEach(function(c){c.classList.remove('active');});
+  if(!wasActive)card.classList.add('active');
+}
+function togDS(hd){
+  var b=hd.nextElementSibling,a=hd.querySelector('.ds-arr');
+  b.classList.toggle('open');a.style.transform=b.classList.contains('open')?'rotate(90deg)':'';
+}
+
+// ══════════════════════════════
+// PRODUITS
+// ══════════════════════════════
+var ALL_PRODS=[
+  {cat:'nettoyant',icon:'💧',label:'Nettoyants & co-wash',tag:'Base',ok:['Aqua (1er ingrédient)','Cocamidopropyl betaine','Decyl glucoside','Glycerin','Aloe barbadensis','Coco glucoside'],avoid:['SLS / Sodium lauryl sulfate','SLES / Sodium laureth sulfate'],note:'Co-wash = laver avec un après-shampoing. Idéal entre les wash days ou pour les types 4B/4C. Shampoing doux 1x/semaine, clarifiant 1x/mois.'},
+  {cat:'apres',icon:'🫙',label:'Après-shampoing',tag:'Essentiel',ok:['Cetyl alcohol','Behentrimonium chloride','Panthenol','Hydrolyzed keratin','Cetrimonium chloride'],avoid:['Dimethicone','Cyclomethicone','PEG-silicones'],note:'Toujours après le shampoing. Le démêlage se fait pendant la pose. Laisser 5–10 min, rincer eau froide.'},
+  {cat:'masque',icon:'🥣',label:'Masque hydratant (deep conditioning)',tag:'Hebdo',ok:['Butyrospermum parkii (karité)','Ceramides','Aloe barbadensis','Olea europaea (olive)','Glycerin'],avoid:['Alcohol denat.','Mineral oil'],note:'Poser 20–40 min sous chaleur. 2 types : hydratant (karité, aloe) ou protéiné (kératine, soie). Alterner selon l\'état du cheveu.'},
+  {cat:'proteine',icon:'🧬',label:'Soins protéinés & bond repair',tag:'Réparation',ok:['Hydrolyzed keratin','Hydrolyzed silk','Hydrolyzed wheat protein','Bis-aminopropyl diglycol dimaleate','Hydrolyzed collagen'],avoid:['Alcohol denat.','SD alcohol'],note:'Test : tirer un cheveu humide. Casse net = manque de protéines. S\'étire sans revenir = surcharge. Toujours suivre d\'un masque hydratant.'},
+  {cat:'leavein',icon:'🌊',label:'Leave-in',tag:'LOC étape 1',ok:['Aqua (1er)','Aloe barbadensis','Glycerin','Panthenol','Hydrolyzed keratin'],avoid:['Alcohol denat.','Dimethicone'],note:'S\'applique sur cheveux humides, reste sans rinçage. 1re étape du LOC. Choisir léger pour porosité faible, plus riche pour haute.'},
+  {cat:'beurre',icon:'🧈',label:'Beurres & crèmes capillaires',tag:'LOC étape 3',ok:['Butyrospermum parkii (karité)','Mangifera indica (mangue)','Theobroma cacao (cacao)','Garcinia indica (kokum)','Cetyl alcohol'],avoid:['Petrolatum','Mineral oil','Paraffinum liquidum'],note:'Base karité : riche, scellage fort. Base mangue : plus légère. Base cacao : texture intermédiaire. Choisir selon la densité de tes cheveux.'},
+  {cat:'huiles',icon:'🫧',label:'Huiles capillaires',tag:'LOC étape 2',ok:['Ricinus communis (ricin) — scellage fort','Persea gratissima (avocat) — pénétrante','Simmondsia chinensis (jojoba) — légère','Argania spinosa (argan) — brillance','Nigella sativa (nigelle) — scalp','Cocos nucifera (coco) — pénétrante'],avoid:['Mineral oil','Petrolatum','Paraffinum liquidum'],note:'Légères (jojoba, argan) : porosité faible. Épaisses (ricin) : porosité haute ou scellage des pointes. Pénétrantes (avocat, coco) : nourrissage en profondeur.'},
+  {cat:'poudres',icon:'🌿',label:'Poudres ayurvédiques',tag:'Pousse & Soin',ok:['Brahmi — stimule la pousse','Amla — renforcement + brillance','Fenugrec — hydratation + anti-casse','Bhringraj — anti-chute','Shikakai — nettoyant naturel','Neem — cuir chevelu sain'],avoid:['Poudres sans certification','Mélanges avec colorants artificiels'],note:'Mélanger avec eau tiède ou hydrolat de rose. Consistance yaourt. Poser 30–45 min. Ne pas clarifier après, utiliser co-wash.'},
+  {cat:'serums',icon:'✨',label:'Sérums capillaires',tag:'Boost',ok:['Rosmarinus officinalis (romarin)','Centella asiatica','Biotin','Hydrolyzed elastin','Caffeine extract'],avoid:['Dimethicone','Alcohol denat.'],note:'Sérum scalp : quelques gouttes en massage avant de dormir ou après le wash day. Sérum pointes : protège les extrémités fragiles quotidiennement.'},
+  {cat:'vitamines',icon:'💊',label:'Vitamines & compléments',tag:'Cure 3 mois',ok:['Biotine 5000 µg','Zinc bisglycinate 15 mg','Vitamine D3 2000 UI','Oméga-3 EPA/DHA','MSM 1000 mg','Vitamine E 400 UI','Amla en poudre à boire'],avoid:['Vitamine A en excès','Compléments non dosés'],note:'Cure minimum 3 mois. Prendre avec un repas. Priorité : biotine + zinc + vitamine D. Si cheveux colorés : ajouter vitamine E pour protéger contre l\'oxydation.'}
+];
+
+var BAD_INGS=['sodium lauryl sulfate','sodium laureth sulfate','ammonium lauryl sulfate','alcohol denat','sd alcohol','isopropyl alcohol','dimethicone','cyclomethicone','amodimethicone','mineral oil','petrolatum','paraffinum liquidum','methylparaben','propylparaben'];
+var GOOD_INGS=['aqua','glycerin','aloe','panthenol','cetyl alcohol','behentrimonium','hydrolyzed keratin','hydrolyzed silk','butyrospermum','ceramide','niacinamide','biotin','rosmarinus','centella','allantoin','panthenol'];
+
+function renderProduits(){
+  var relevant=ALL_PRODS.filter(function(c){
+    if(!P.done)return true;
+    if(c.cat==='proteine')return P.obj==='reparation'||P.prob==='casse'||P.states.has('colore')||P.states.has('defrise');
+    if(c.cat==='poudres')return P.obj==='pousse'||P.obj==='cuirchevelu'||P.prob==='chute';
+    if(c.cat==='serums')return P.obj==='pousse'||P.obj==='retention'||P.obj==='cuirchevelu';
+    if(c.cat==='vitamines')return P.obj==='pousse'||P.obj==='reparation'||P.obj==='cuirchevelu';
+    return true;
+  });
+  var cont=document.getElementById('prod-cats');cont.innerHTML='';
+  relevant.forEach(function(cat){
+    var div=document.createElement('div');
+    div.innerHTML='<div class="pcat-row"><div class="pcat-hd" onclick="togPC(this)"><span class="pcat-ic">'+cat.icon+'</span><span class="pcat-lbl">'+cat.label+'</span><span class="pcat-tag">'+cat.tag+'</span><span class="parr">▸</span></div><div class="pbody"><div style="font-size:12px;color:var(--t2);line-height:1.6;padding-top:10px;margin-bottom:8px">'+cat.note+'</div><div class="ping-t">À privilégier</div><div style="margin-bottom:8px">'+cat.ok.map(function(i){return '<span class="badge bt">'+i+'</span>';}).join('')+'</div><div class="ping-t">À éviter</div><div>'+cat.avoid.map(function(i){return '<span class="badge br">'+i+'</span>';}).join('')+'</div></div></div>';
+    cont.appendChild(div);
+  });
+}
+
+function togPC(hd){var b=hd.nextElementSibling,a=hd.querySelector('.parr');b.classList.toggle('open');a.style.transform=b.classList.contains('open')?'rotate(90deg)':'';}
+
+function checkProd(){
+  var raw=document.getElementById('pca-inp').value.toLowerCase();
+  if(!raw.trim())return;
+  var bad=BAD_INGS.filter(function(b){return raw.includes(b);});
+  var good=GOOD_INGS.filter(function(g){return raw.includes(g);});
+  var res=document.getElementById('pca-res');res.classList.add('show');
+  if(bad.length===0&&good.length>=2){res.className='pca-res show info';res.innerHTML='<strong>✅ Ce produit semble adapté !</strong><br>Bons ingrédients détectés : '+good.slice(0,4).join(', ')+'.';}
+  else if(bad.length>0&&good.length>=2){res.className='pca-res show warn';res.innerHTML='<strong>⚠️ À utiliser avec précaution</strong><br>Ingrédients problématiques : <strong>'+bad.join(', ')+'</strong>.<br>Points positifs : '+good.slice(0,3).join(', ')+'.';}
+  else if(bad.length>0){res.className='pca-res show danger';res.innerHTML='<strong>❌ Non recommandé</strong><br>Ingrédients à éviter : <strong>'+bad.join(', ')+'</strong>. Cherche une alternative.';}
+  else{res.className='pca-res show warn';res.innerHTML='<strong>❓ Résultat non concluant</strong><br>Colle la liste INCI complète pour une analyse précise.';}
+}
+
+// ══════════════════════════════
+// CALENDRIER
+// ══════════════════════════════
+function getWashFreqDays(){return P.freq==='hebdo'?7:P.freq==='bimensuel'?14:12;}
+
+function generateSmartCal(){
+  calEvs=[];
+  var rotation=getWashRotation();
+  var washFreq=getWashFreqDays();
+  var startYear=2026,startMonth=0;// Jan 2026
+  var rotIdx=0;
+  for(var m=0;m<12;m++){
+    var dim=new Date(startYear,startMonth+m+1,0).getDate();
+    var wDay=washFreq;
+    while(wDay<=dim){
+      var ds=startYear+'-'+String(startMonth+m+1).padStart(2,'0')+'-'+String(wDay).padStart(2,'0');
+      var wdType=rotation[rotIdx%rotation.length];rotIdx++;
+      calEvs.push({date:ds,type:wdType});
+      // Hydratation J+2 et J+4
+      [2,4].forEach(function(off){
+        var hd=wDay+off;
+        if(hd<=dim){
+          var hds=startYear+'-'+String(startMonth+m+1).padStart(2,'0')+'-'+String(hd).padStart(2,'0');
+          calEvs.push({date:hds,type:'hydratation'});
+        }
+      });
+      // Soin cuir chevelu
+      if(P.obj==='pousse'||P.obj==='cuirchevelu'){
+        var cd=wDay+3;
+        if(cd<=dim){
+          var cds=startYear+'-'+String(startMonth+m+1).padStart(2,'0')+'-'+String(cd).padStart(2,'0');
+          calEvs.push({date:cds,type:'soin-cuir'});
+        }
+      }
+      wDay+=washFreq;
+    }
+  }
+  save();
+}
+
+function addLastAction(){
+  var type=document.getElementById('laf-type').value;
+  var date=document.getElementById('laf-date').value;
+  if(!type||!date)return;
+  lastActions[type]=date;
+  // Recalculate next occurrence
+  if(CARE_INTERVALS[type]){
+    var d=new Date(date);
+    d.setDate(d.getDate()+CARE_INTERVALS[type]);
+    var nextDs=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    // Add to calendar if not already there
+    var already=calEvs.some(function(e){return e.date===nextDs&&e.type===type;});
+    if(!already) calEvs.push({date:nextDs,type:type});
+  }
+  // If wash type, add to calendar on given date
+  if(type.startsWith('lavage')){
+    var already2=calEvs.some(function(e){return e.date===date&&e.type===type;});
+    if(!already2) calEvs.push({date:date,type:type,done:true});
+    doneMap[date+'-done']=true;
+  }
+  save();
+  document.getElementById('laf-type').value='';
+  document.getElementById('laf-date').value='';
+  buildCal();
+}
+
+function buildCal(){
+  var g=document.getElementById('cal-grid');if(!g)return;g.innerHTML='';
+  var mns=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  document.getElementById('cal-mlbl').textContent=mns[calM]+' '+calY;
+  ['L','M','M','J','V','S','D'].forEach(function(d){var h=document.createElement('div');h.className='ch';h.textContent=d;g.appendChild(h);});
+  var first=new Date(calY,calM,1).getDay();
+  var off=first===0?6:first-1;
+  var dim=new Date(calY,calM+1,0).getDate();
+  var evMap={};
+  calEvs.forEach(function(ev){
+    var d=new Date(ev.date);
+    if(d.getFullYear()===calY&&d.getMonth()===calM){var k=d.getDate();evMap[k]=evMap[k]||[];evMap[k].push(ev);}
+  });
+  for(var i=0;i<off;i++)g.appendChild(document.createElement('div'));
+  var today=new Date();
+  var totalEvs=0,doneEvs=0;
+  for(var d=1;d<=dim;d++){
+    var cell=document.createElement('div');
+    var ce=evMap[d]||[];
+    var isT=today.getFullYear()===calY&&today.getMonth()===calM&&today.getDate()===d;
+    var dateStr=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var allDone=ce.length>0&&ce.every(function(ev,idx){return doneMap[dateStr+'-'+idx];});
+    totalEvs+=ce.length;ce.forEach(function(ev,idx){if(doneMap[dateStr+'-'+idx])doneEvs++;});
+    var cls='cd'+(isT?' today':'')+(ce.length?' hev':'')+(allDone?' done-day':'')+(selDay===d?' sel-d':'')+(isPaused&&!isT?' paused':'');
+    cell.className=cls;
+    cell.innerHTML='<span>'+d+'</span>';
+    ce.slice(0,3).forEach(function(ev){var dot=document.createElement('div');dot.className='cdot';dot.style.background=EVC[ev.type]||'#888';cell.appendChild(dot);});
+    if(allDone&&ce.length)cell.innerHTML+='<span style="font-size:8px;color:var(--g)">✓</span>';
+    (function(dd,evArr){cell.onclick=function(){openDP(dd,evArr);};})(d,evMap[d]||[]);
+    g.appendChild(cell);
+  }
+  var pct=totalEvs>0?Math.round(doneEvs/totalEvs*100):0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-frac').textContent=doneEvs+' / '+totalEvs;
+  document.getElementById('streak-v').textContent=streak;
+  // Next wash day
+  var nextWD=calEvs.filter(function(e){return e.type.startsWith('lavage')&&new Date(e.date)>=today;}).sort(function(a,b){return new Date(a.date)-new Date(b.date);})[0];
+  if(nextWD){var nd=new Date(nextWD.date);document.getElementById('next-wd-v').textContent=(nd.getDate())+'/'+(nd.getMonth()+1);}
+  checkNotifs(evMap);
+}
+
+function checkNotifs(evMap){
+  var tom=new Date();tom.setDate(tom.getDate()+1);
+  var tk=tom.getDate(),tm=tom.getMonth(),ty=tom.getFullYear();
+  var hasW=ty===calY&&tm===calM&&(evMap[tk]||[]).some(function(e){return e.type.startsWith('lavage');});
+  var nb=document.getElementById('wash-notif');
+  nb.className='notif-b'+(hasW&&!isPaused?' show':'');
+  if(hasW){
+    var ev=(evMap[tk]||[]).find(function(e){return e.type.startsWith('lavage');});
+    if(ev){
+      var wd=WD_TYPES[ev.type];
+      document.getElementById('notif-msg').textContent='Demain : '+(wd?wd.label:'Wash day')+'!';
+      document.getElementById('notif-sub').textContent=ev.type==='lavage-hydra'?'Pense à préparer ton bain d\'huile ce soir 🌿':ev.type==='lavage-reparation'?'Prévois ton soin protéiné 🧬':'Planifie ta routine demain 📋';
+    }
+  }
+}
+
+function openDP(day,evs){
+  selDay=day;buildCal();
+  var mns=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  var jns=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  var d=new Date(calY,calM,day);
+  document.getElementById('dp-date').textContent=jns[d.getDay()]+' '+day+' '+mns[calM];
+  renderDpTasks(day,evs);
+  document.getElementById('dp').classList.add('open');
+  document.getElementById('dp').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderDpTasks(day,evs){
+  var cont=document.getElementById('dp-tasks');cont.innerHTML='';
+  var dateStr=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+  var today=new Date();
+  var isPastOrToday=new Date(calY,calM,day)<=today;
+  if(!evs.length){var e=document.createElement('div');e.className='dp-empty';e.textContent='Journée libre ✨ — ajoute une action si besoin';cont.appendChild(e);return;}
+  evs.forEach(function(ev,idx){
+    var doneKey=dateStr+'-'+idx;
+    var isDone=doneMap[doneKey]||false;
+    var div=document.createElement('div');div.className='task-item';
+    var wd=WD_TYPES[ev.type];
+    var evName=wd?wd.emoji+' '+wd.label:EVL[ev.type]||ev.type;
+    var steps=wd?wd.steps.slice(0,4).map(function(s,i){return (i+1)+'. '+s.name;}).join('<br>'):(EVSteps[ev.type]||[]).slice(0,3).map(function(s,i){return (i+1)+'. '+s;}).join('<br>');
+    var time=wd?'Durée : '+wd.freq:'Durée : '+(EVTimes[ev.type]||'');
+    var doneBtn=isPastOrToday?'<button class="task-done-btn'+(isDone?' done':'')+'" onclick="markDone(\''+dateStr+'\','+idx+',\''+ev.type+'\')">'+(isDone?'✅ Fait':'Marquer fait')+'</button>':'';
+    div.innerHTML='<div class="task-top"><div class="task-dot" style="background:'+(EVC[ev.type]||'#888')+'"></div><div class="task-name">'+evName+'</div>'+doneBtn+'<button class="task-del" onclick="delEv(\''+dateStr+'\','+idx+')">×</button></div><div class="task-steps">'+steps+'</div><div class="task-time">'+time+'</div>';
+    cont.appendChild(div);
+  });
+  var today2=new Date();
+  var isPast=new Date(calY,calM,day)<today2&&!(today2.getFullYear()===calY&&today2.getMonth()===calM&&today2.getDate()===day);
+  if(isPast&&evs.length){var n=document.createElement('div');n.className='info';n.style.marginTop='8px';n.textContent='Pas fait ce jour-là ? Supprime et déplace à une autre date.';cont.appendChild(n);}
+}
+
+function markDone(dateStr,idx,type){
+  var key=dateStr+'-'+idx;
+  if(!doneMap[key]){
+    doneMap[key]=true;streak++;monthDone++;save();
+    if(type.startsWith('lavage')||type==='soin-cuir'){setTimeout(function(){openMCFull();},500);}
+    buildCal();
+    var day=parseInt(dateStr.split('-')[2]);
+    renderDpTasks(day,calEvs.filter(function(e){return e.date===dateStr;}));
+    document.getElementById('sv-wd').textContent=monthDone;
+  }
+}
+
+function delEv(dateStr,idx){
+  var dayEvs=calEvs.filter(function(e){return e.date===dateStr;});
+  var toRm=dayEvs[idx];if(toRm)calEvs.splice(calEvs.indexOf(toRm),1);
+  delete doneMap[dateStr+'-'+idx];save();
+  buildCal();
+  var day=parseInt(dateStr.split('-')[2]);
+  renderDpTasks(day,calEvs.filter(function(e){return e.date===dateStr;}));
+}
+
+function addCalEv(){
+  var type=document.getElementById('dp-ev-type').value;
+  if(!type||!selDay)return;
+  var ds=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(selDay).padStart(2,'0');
+  calEvs.push({date:ds,type:type});
+  document.getElementById('dp-ev-type').value='';
+  save();buildCal();
+  renderDpTasks(selDay,calEvs.filter(function(e){return e.date===ds;}));
+}
+
+function closeDP(){document.getElementById('dp').classList.remove('open');selDay=null;buildCal();}
+function chM(dir){calM+=dir;if(calM<0){calM=11;calY--;}if(calM>11){calM=0;calY++;}selDay=null;closeDP();buildCal();}
+
+// ══════════════════════════════
+// SUIVI & MINI CHECK
+// ══════════════════════════════
+function openMCFull(){gp('suivi',4);document.getElementById('mc-box').classList.add('open');document.getElementById('mc-box').scrollIntoView({behavior:'smooth',block:'start'});}
+function openMC(){document.getElementById('mc-box').classList.add('open');document.getElementById('mc-box').scrollIntoView({behavior:'smooth',block:'start'});}
+function closeMC(){document.getElementById('mc-box').classList.remove('open');}
+
+function selMC(el,key,val){
+  el.closest('.mc-opts').querySelectorAll('.mc-opt').forEach(function(o){o.classList.remove('sg','sm','sb');});
+  mcV[key]=val;
+  if(val===3)el.classList.add('sg');else if(val===2)el.classList.add('sm');else el.classList.add('sb');
+}
+
+function submitMC(){
+  if(!mcV.hyd||!mcV.casse||!mcV.aspect)return;
+  var total=Math.round((mcV.hyd+mcV.casse+mcV.aspect)/9*100);
+  var hydL={1:'😐 Secs',2:'🙂 Normaux',3:'😍 Hydratés'};
+  var casseL={3:'✅ Aucune',2:'😐 Un peu',1:'😬 Beaucoup'};
+  var aspectL={1:'😐 Terne',2:'🙂 Correct',3:'✨ Brillant'};
+  var today=new Date();
+  var dn=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  var mns=['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'];
+  var entry={date:dn[today.getDay()]+' '+today.getDate()+' '+mns[today.getMonth()],hyd:mcV.hyd,casse:mcV.casse,aspect:mcV.aspect,score:total};
+  mcHistory.unshift(entry);if(mcHistory.length>20)mcHistory.pop();save();
+  document.getElementById('score-n').textContent=total;
+  document.getElementById('score-fill').style.width=total+'%';
+  document.getElementById('sv-hyd').textContent=hydL[mcV.hyd];
+  document.getElementById('sv-casse').textContent=casseL[mcV.casse];
+  document.getElementById('sv-aspect').textContent=aspectL[mcV.aspect];
+  document.getElementById('sv-wd').textContent=monthDone;
+  document.getElementById('streak-s').textContent=streak;
+  var list=document.getElementById('hist-list');
+  var div=document.createElement('div');div.className='hi-item';
+  div.innerHTML='<div class="hi-date">'+entry.date+'</div><div class="hi-m"><span class="badge bg">'+hydL[entry.hyd]+'</span><span class="badge bt">'+casseL[entry.casse]+'</span><span class="badge bgr">'+aspectL[entry.aspect]+'</span><span class="badge ba">Score '+total+'</span></div>';
+  var placeholder=list.querySelector('div[style*="text-align"]');if(placeholder)placeholder.remove();
+  list.insertBefore(div,list.firstChild);
+  closeMC();mcV={};
+}
+
+function renderSuivi(){
+  document.getElementById('streak-s').textContent=streak;
+  document.getElementById('sv-wd').textContent=monthDone;
+  if(mcHistory.length){
+    var last=mcHistory[0];
+    var hydL={1:'😐 Secs',2:'🙂 Normaux',3:'😍 Hydratés'};
+    var casseL={3:'✅ Aucune',2:'😐 Un peu',1:'😬 Beaucoup'};
+    var aspectL={1:'😐 Terne',2:'🙂 Correct',3:'✨ Brillant'};
+    document.getElementById('sv-hyd').textContent=hydL[last.hyd]||'—';
+    document.getElementById('sv-casse').textContent=casseL[last.casse]||'—';
+    document.getElementById('sv-aspect').textContent=aspectL[last.aspect]||'—';
+    document.getElementById('score-n').textContent=last.score;
+    document.getElementById('score-fill').style.width=last.score+'%';
+    // Rebuild history
+    var list=document.getElementById('hist-list');list.innerHTML='';
+    mcHistory.forEach(function(entry){
+      var div=document.createElement('div');div.className='hi-item';
+      div.innerHTML='<div class="hi-date">'+entry.date+'</div><div class="hi-m"><span class="badge bg">'+hydL[entry.hyd]+'</span><span class="badge bt">'+casseL[entry.casse]+'</span><span class="badge bgr">'+aspectL[entry.aspect]+'</span><span class="badge ba">Score '+entry.score+'</span></div>';
+      list.appendChild(div);
+    });
+  }
+}
+
+// ══════════════════════════════
+// INSTALL & SERVICE WORKER
+// ══════════════════════════════
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+function restoreUI(){
+  if(!P.type)return;
+  document.querySelectorAll('.tybtn').forEach(function(b){if(b.dataset.t===P.type){b.classList.add('on');b.querySelectorAll('path').forEach(function(p){p.setAttribute('stroke','#3B6D11');});}});
+  document.getElementById('state-list').querySelectorAll('.choice-item').forEach(function(el){if(P.states.has(el.dataset.s))el.classList.add('on');});
+  document.getElementById('poro-list').querySelectorAll('.radio-item').forEach(function(el){if(el.dataset.p===P.poro)el.classList.add('on');});
+  document.getElementById('obj-list').querySelectorAll('.radio-item').forEach(function(el){if(el.dataset.o===P.obj)el.classList.add('on');});
+  document.getElementById('prob-list').querySelectorAll('.radio-item').forEach(function(el){if(el.dataset.pr===P.prob)el.classList.add('on');});
+  document.getElementById('freq-list').querySelectorAll('.radio-item').forEach(function(el){if(el.dataset.f===P.freq)el.classList.add('on');});
+  if(P.type)document.getElementById('next-1').disabled=false;
+  if(P.states.size>0)document.getElementById('next-2').disabled=false;
+  if(P.poro)document.getElementById('next-3').disabled=false;
+  if(P.obj)document.getElementById('next-4').disabled=false;
+  if(P.prob)document.getElementById('next-5').disabled=false;
+  if(P.freq)document.getElementById('next-6').disabled=false;
+}
+
+function restorePause(){
+  if(isPaused){
+    document.getElementById('pause-bar').classList.add('active');
+    document.getElementById('pause-toggle').classList.add('on');
+    document.getElementById('pause-lbl').textContent='Routine en pause — reprendre ?';
+    document.getElementById('pause-sub').style.color='var(--g)';
+    document.getElementById('paused-chip').style.display='inline-block';
+  }
+}
+
+// Default date for laf
+document.getElementById('laf-date').value=new Date().toISOString().split('T')[0];
+
+load();
+updateChip();
+restorePause();
+if(P.done){
+  restoreUI();
+  buildRecap();
+  goStep('recap');
+}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      if(Notification&&Notification.permission==='default'){
+        setTimeout(function(){Notification.requestPermission();},3000);
+      }
+    }).catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
